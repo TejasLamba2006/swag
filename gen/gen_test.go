@@ -24,6 +24,29 @@ const searchDir = "../testdata/simple"
 
 var outputTypes = []string{"go", "json", "yaml"}
 
+func TestGen_Schemes(t *testing.T) {
+	config := &Config{
+		SearchDir:          "../testdata/pet",
+		MainAPIFile:        "main.go",
+		OutputDir:          t.TempDir(),
+		OutputTypes:        []string{"go"},
+		PackageName:        "docs",
+		PropNamingStrategy: "",
+	}
+
+	if err := New().Build(config); err != nil {
+		t.Fatal(err)
+	}
+
+	generated, err := os.ReadFile(filepath.Join(config.OutputDir, "docs.go"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !strings.Contains(string(generated), `Schemes:          []string{"http", "https"}`) {
+		t.Fatalf("generated SwaggerInfo does not contain @schemes values:\n%s", generated)
+	}
+}
+
 func TestGen_Build(t *testing.T) {
 	config := &Config{
 		SearchDir:          searchDir,

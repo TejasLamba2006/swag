@@ -460,6 +460,7 @@ func (g *Gen) writeGoDoc(packageName string, output io.Writer, swagger *spec.Swa
 			},
 			Host:                config.LeftTemplateDelim + ".Host" + config.RightTemplateDelim,
 			BasePath:            config.LeftTemplateDelim + ".BasePath" + config.RightTemplateDelim,
+			Schemes:             swagger.Schemes,
 			Paths:               swagger.Paths,
 			Definitions:         swagger.Definitions,
 			Parameters:          swagger.Parameters,
